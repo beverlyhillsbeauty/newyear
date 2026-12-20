@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письмо от Beverly Hills Beauty</title>
+<meta name="claude:search" content="A New Year greeting page from the Beverly Hills Beauty salon in Nicosia that opens as a sealed envelope, in Russian, English or Greek. The visitor picks a language, then tapping the envelope opens it and the letter unfolds with a greeting, a live countdown to New Year, holiday beauty tips, a 10% discount and a booking button. Teal and white brand design, like a digital greeting card or e-invitation.">
+<meta property="og:title" content="С наступающим 2027! Письмо от Beverly Hills Beauty">
+<meta property="og:description" content="Откройте конверт: внутри поздравление и новогодний подарок от салона в Никосии.">
+<style>
+@font-face{font-family:Fautive;src:url(fautive-light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Fautive;src:url(fautive-light-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:Montreal;src:url(montreal-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Montreal;src:url(montreal-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--bay:#00847f;--lagoon:#002826;--ser:#e6f3f2;--sand:#d9c48e;--tile:#f6f6f6;--ink:#000;--fold:#d6e9e7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bay);color:var(--ink);font:17px/1.55 Montreal,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fa{font-family:Fautive,Georgia,"Times New Roman",serif;font-weight:300;font-variant-numeric:lining-nums tabular-nums;margin:0;line-height:1.08}
+em{font-style:italic}
+[hidden]{display:none!important}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid currentColor;background:transparent;color:inherit;font:500 15px Montreal,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:focus-visible,.env:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px 20px;color:#fff;text-align:center;transition:opacity .6s}
+#cover .kicker{font-size:15px;opacity:.9}
+#cover h1{font-size:clamp(40px,9vw,60px)}
+.env{position:relative;width:min(88vw,440px);aspect-ratio:3/2;border:0;padding:0;background:transparent;cursor:pointer;perspective:1000px;margin:calc(min(88vw,440px)*.42) 0 8px}
+.env span{position:absolute;display:block}
+.env .back{inset:0;background:#fff}
+.env .paper{left:6%;right:6%;top:5%;height:88%;background:#fff;border:1px solid var(--fold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--bay);z-index:1;opacity:0;transition:transform .9s .45s cubic-bezier(.2,.7,.2,1),opacity .2s .4s}
+.env .paper b{font:300 clamp(26px,6vw,34px)/1.1 Fautive,Georgia,serif;font-style:italic}
+.env .front{inset:0;background:#fff;clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:2}
+.env .front::after{content:"";position:absolute;inset:0;background:var(--fold);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 31%,50% 65.2%,0 31%)}
+.env .flap{left:0;right:0;top:0;height:64%;background:var(--ser);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:3}
+.env .seal{left:50%;top:64%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--bay);border:3px solid #fff;z-index:4;display:flex!important;align-items:center;justify-content:center;transition:opacity .25s}
+.env .seal img{width:42px;height:auto}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .paper{transform:translateY(-58%);opacity:1}
+#cover .hint{font-size:16px;opacity:.9}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.langs button{min-height:44px;padding:0 18px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);font:500 15px Montreal,Helvetica,Arial,sans-serif;cursor:pointer;border-radius:0}
+.langs button[aria-pressed=true]{background:#fff;color:var(--bay);border-color:#fff}
+.langs button:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+</style>
+<section id="cover">
+  <div class="kicker" data-t="kicker">Beverly Hills Beauty · Никосия</div>
+  <div class="langs" role="group" aria-label="Язык / Language / Γλώσσα"><button type="button" data-l="ru">Русский</button><button type="button" data-l="en">English</button><button type="button" data-l="el">Ελληνικά</button></div>
+  <h1 data-t="title">Вам <em>письмо</em></h1>
+  <button class="env" id="env" type="button" aria-label="Открыть письмо">
+    <span class="back"></span>
+    <span class="paper"><b data-t="paper">С наступающим!</b></span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal"><img src="monogram-white.png" alt=""></span>
+  </button>
+  <div class="hint" data-t="hint">Нажмите на конверт, чтобы открыть</div>
+</section>
+
+<main id="letter" hidden>
+
+<style>
+.hero{background:var(--bay);color:#fff;text-align:center;padding:56px 20px 64px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.hero .shield{width:170px;height:auto}
+.hero h1{font-size:clamp(42px,10vw,76px)}
+.hero .tag{width:200px;height:auto}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+</style>
+<header class="hero rise">
+  <img class="shield" src="shield.png" alt="Beverly Hills Beauty, Est. 2013">
+  <h1 data-t="h1">С наступающим<br><em>Новым 2027 годом!</em></h1>
+  <img class="tag" src="tagline-white.png" alt="Be gorgeous!">
+</header>
+
+<style>
+.note{background:#fff;padding:64px 0}
+.note h2{font-size:clamp(34px,7vw,52px);color:var(--bay);margin-bottom:20px}
+.note p{margin:0;font-size:19px;line-height:1.6}
+</style>
+<section class="note">
+  <div class="wrap">
+    <h2 data-t="dear">Дорогие наши <em>клиенты!</em></h2>
+    <p data-t="text">Спасибо, что в этом году вы выбирали Beverly Hills Beauty в Никосии и доверяли нам свою красоту. Пусть новый год принесёт вам здоровье, лёгкость, яркие события и много поводов улыбаться своему отражению в зеркале.</p>
+  </div>
+</section>
+
+<style>
+.count{background:var(--ser);padding:48px 0;text-align:center;color:var(--lagoon)}
+.count .lbl{font-size:15px;margin-bottom:18px}
+.count .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px;margin:0 auto}
+.count .grid div{background:#fff;padding:16px 4px}
+.count .grid b{display:block;font:300 clamp(34px,9vw,54px)/1 Fautive,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--bay)}
+.count .grid span{font-size:13px}
+</style>
+<section class="count">
+  <div class="wrap">
+    <div class="lbl" data-t="count">До Нового года осталось</div>
+    <div class="grid" id="cd"></div>
+  </div>
+</section>
+
+<style>
+.tips{background:#fff;padding:64px 0}
+.tips h2{font-size:clamp(32px,7vw,48px);margin-bottom:28px}
+.tips h2 em{color:var(--bay)}
+.tips ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tips li{background:var(--tile);padding:28px 24px;display:grid;gap:10px}
+.tips li .n{font-weight:500;font-size:15px;color:var(--bay)}
+.tips h3{font-size:28px}
+.tips p{margin:0}
+.tips .after{margin-top:28px;font-size:18px}
+</style>
+<section class="tips">
+  <div class="wrap">
+    <h2 data-t="tips">Несколько советов <em>перед праздниками</em></h2>
+    <ol>
+      <li><span class="n">1</span><h3 data-t="t1h">Сияющая кожа к празднику</h3><p data-t="t1">Загляните к нашему косметологу: мягкий уход и увлажнение помогут коже выглядеть свежей и сияющей в новогоднюю ночь.</p></li>
+      <li><span class="n">2</span><h3 data-t="t2h">Время расслабиться</h3><p data-t="t2">Подарите себе паузу перед праздничной суетой: массаж поможет снять напряжение и встретить Новый год лёгкой и отдохнувшей.</p></li>
+      <li><span class="n">3</span><h3 data-t="t3h">Образ до мелочей</h3><p data-t="t3">Маникюр, педикюр и праздничная причёска завершат ваш образ.</p></li>
+    </ol>
+    <p class="after" data-t="after">А ниже вас ждёт маленький новогодний подарок: воспользуйтесь скидкой и запишитесь в наш салон в Никосии заранее, пока есть удобное время.</p>
+  </div>
+</section>
+
+<style>
+.gift{background:var(--lagoon);color:#fff;padding:72px 0;text-align:center}
+.gift h2{font-size:clamp(36px,8vw,58px)}
+.gift .sum{margin:28px 0 6px;font-size:18px;color:var(--ser)}
+.gift .eq{font:300 clamp(34px,8vw,48px)/1.1 Fautive,Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.gift .pct{font:300 clamp(110px,30vw,180px)/.9 Fautive,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--sand);margin:22px 0 6px}
+.gift .code{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 12px}
+.gift .code div{border:1px solid #fff;min-height:52px;padding:0 24px;display:flex;align-items:center;font-size:22px;font-weight:500;letter-spacing:.14em;user-select:all}
+.gift .till{font-size:15px;color:var(--ser)}
+.gift .how{font-size:15px;color:var(--ser);max-width:460px;margin:14px auto 0;line-height:1.5}
+</style>
+<section class="gift">
+  <div class="wrap">
+    <h2 data-t="gift">Ваш новогодний <em>подарок</em></h2>
+    <div class="sum" data-t="sum1">2026 год подходит к концу</div>
+    <div class="eq">2 + 0 + 2 + 6 = 10</div>
+    <div class="sum" data-t="sum2">Поэтому дарим вам скидку</div>
+    <div class="pct">10%</div>
+    <div class="till" data-t="till">Для записей, сделанных до 31.12.2026</div>
+    <div class="how" data-t="how">Покажите это письмо администратору при оплате. Скидка действует на все услуги и продукцию и не суммируется с другими скидками, пакетами и подарочными сертификатами.</div>
+  </div>
+</section>
+
+<style>
+.visit{background:#fff;padding:64px 0;text-align:center}
+.visit h2{font-size:clamp(34px,7vw,52px);margin-bottom:24px}
+.visit h2 em{color:var(--bay)}
+.visit .btn{color:var(--bay)}
+.visit .lines{display:grid;gap:8px;margin-top:26px;font-size:18px}
+.visit .lines a{color:var(--bay)}
+footer{background:#fff;border-top:1px solid #d9d9d9;padding:36px 20px 44px;display:flex;flex-direction:column;align-items:center;gap:12px}
+footer img{width:230px;height:auto}
+footer .fa{font-style:italic;font-size:24px;color:var(--bay)}
+</style>
+<section class="visit">
+  <div class="wrap">
+    <h2 data-t="visit">Ждём вас <em>в Никосии</em></h2>
+    <a class="btn" href="https://n767312.alteg.io/company/721119/personal/menu?o=" data-t="book">Записаться в салон</a>
+    <div class="lines">
+      <div>Themistokli Dervi 25, Nicosia 1065</div>
+      <div><a href="tel:+35722623777">+357 22 623 777</a></div>
+      <div><a href="https://www.google.com/maps/search/?api=1&amp;query=Themistokli+Dervi+25+Nicosia+1065" data-t="maps">Открыть в Google Maps</a></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <img src="logo-horizontal.png" alt="Beverly Hills Beauty">
+  <div class="fa">Be gorgeous!</div>
+</footer>
+
+</main>
+
+<script>
+{
+  const env = document.getElementById('env'), cover = document.getElementById('cover'), letter = document.getElementById('letter');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let opened = false;
+  const show = () => {
+    cover.hidden = true;
+    letter.hidden = false;
+    scrollTo(0, 0);
+  };
+  env.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    env.classList.add('open');
+    if (calm) { show(); return; }
+    setTimeout(() => { cover.style.opacity = '0'; }, 1500);
+    setTimeout(show, 2100);
+  });
+
+  const T = {
+    ru: {
+      kicker: 'Beverly Hills Beauty · Никосия', title: 'Вам <em>письмо</em>', paper: 'С наступающим!', hint: 'Нажмите на конверт, чтобы открыть', open: 'Открыть письмо',
+      h1: 'С наступающим<br><em>Новым 2027 годом!</em>', dear: 'Дорогие наши <em>клиенты!</em>',
+      text: 'Спасибо, что в этом году вы выбирали Beverly Hills Beauty в Никосии и доверяли нам свою красоту. Пусть новый год принесёт вам здоровье, лёгкость, яркие события и много поводов улыбаться своему отражению в зеркале.',
+      count: 'До Нового года осталось', units: ['дней', 'часов', 'минут', 'секунд'],
+      tips: 'Несколько советов <em>перед праздниками</em>',
+      t1h: 'Сияющая кожа к празднику', t1: 'Загляните к нашему косметологу: мягкий уход и увлажнение помогут коже выглядеть свежей и сияющей в новогоднюю ночь.',
+      t2h: 'Время расслабиться', t2: 'Подарите себе паузу перед праздничной суетой: массаж поможет снять напряжение и встретить Новый год лёгкой и отдохнувшей.',
+      t3h: 'Образ до мелочей', t3: 'Маникюр, педикюр и праздничная причёска завершат ваш образ.',
+      after: 'А ниже вас ждёт маленький новогодний подарок: воспользуйтесь скидкой и запишитесь в наш салон в Никосии заранее, пока есть удобное время.',
+      gift: 'Ваш новогодний <em>подарок</em>', sum1: '2026 год подходит к концу', sum2: 'Поэтому дарим вам скидку',
+      till: 'Для записей, сделанных до 31.12.2026',
+      how: 'Покажите это письмо администратору при оплате. Скидка действует на все услуги и продукцию и не суммируется с другими скидками, пакетами и подарочными сертификатами.',
+      visit: 'Ждём вас <em>в Никосии</em>', book: 'Записаться в салон', maps: 'Открыть в Google Maps',
+      doc: 'Письмо от Beverly Hills Beauty'
+    },
+    en: {
+      kicker: 'Beverly Hills Beauty · Nicosia', title: 'A <em>letter</em> for you', paper: 'Happy New Year!', hint: 'Tap the envelope to open it', open: 'Open the letter',
+      h1: 'Happy<br><em>New Year 2027!</em>', dear: 'Dear <em>clients,</em>',
+      text: 'Thank you for choosing Beverly Hills Beauty in Nicosia this year and for trusting us with your beauty. May the new year bring you health, ease, bright moments and many reasons to smile at your reflection in the mirror.',
+      count: 'Until the New Year', units: ['days', 'hours', 'minutes', 'seconds'],
+      tips: 'A few tips <em>before the holidays</em>',
+      t1h: 'Radiant skin for the celebrations', t1: 'Visit our cosmetologist: gentle care and hydration will help your skin look fresh and radiant on New Year’s Eve.',
+      t2h: 'Time to relax', t2: 'Give yourself a pause before the holiday rush: a massage will ease the tension so you can welcome the New Year light and rested.',
+      t3h: 'Every detail of your look', t3: 'A manicure, pedicure and a festive hairstyle will complete your look.',
+      after: 'And below, a small New Year gift is waiting for you: use the discount and book your visit to our Nicosia salon early, while convenient times are still available.',
+      gift: 'Your New Year <em>gift</em>', sum1: '2026 is coming to an end', sum2: 'So here is your discount',
+      till: 'For bookings made by 31.12.2026',
+      how: 'Show this letter to our administrator when paying. The discount applies to all services and products and cannot be combined with other discounts, packages or gift certificates.',
+      visit: 'See you <em>in Nicosia</em>', book: 'Book an appointment', maps: 'Open in Google Maps',
+      doc: 'A letter from Beverly Hills Beauty'
+    },
+    el: {
+      kicker: 'Beverly Hills Beauty · Λευκωσία', title: 'Ένα <em>γράμμα</em> για εσάς', paper: 'Καλή Χρονιά!', hint: 'Πατήστε τον φάκελο για να τον ανοίξετε', open: 'Ανοίξτε το γράμμα',
+      h1: 'Καλή Χρονιά<br><em>και ευτυχισμένο 2027!</em>', dear: 'Αγαπητοί μας <em>πελάτες,</em>',
+      text: 'Σας ευχαριστούμε που φέτος επιλέξατε το Beverly Hills Beauty στη Λευκωσία και μας εμπιστευτήκατε την ομορφιά σας. Η νέα χρονιά να σας φέρει υγεία, ανεμελιά, όμορφες στιγμές και πολλούς λόγους να χαμογελάτε στον καθρέφτη σας.',
+      count: 'Μέχρι την Πρωτοχρονιά', units: ['ημέρες', 'ώρες', 'λεπτά', 'δευτ.'],
+      tips: 'Μερικές συμβουλές <em>πριν από τις γιορτές</em>',
+      t1h: 'Λαμπερή επιδερμίδα για τις γιορτές', t1: 'Επισκεφθείτε την αισθητικό μας: η απαλή φροντίδα και η ενυδάτωση θα κάνουν την επιδερμίδα σας να δείχνει φρέσκια και λαμπερή την παραμονή της Πρωτοχρονιάς.',
+      t2h: 'Ώρα για χαλάρωση', t2: 'Χαρίστε στον εαυτό σας ένα διάλειμμα πριν από τη γιορτινή βιασύνη: ένα μασάζ θα σας βοηθήσει να χαλαρώσετε και να υποδεχτείτε τη νέα χρονιά ξεκούραστοι.',
+      t3h: 'Τέλεια εμφάνιση ως την τελευταία λεπτομέρεια', t3: 'Μανικιούρ, πεντικιούρ και ένα γιορτινό χτένισμα θα ολοκληρώσουν την εμφάνισή σας.',
+      after: 'Και παρακάτω σας περιμένει ένα μικρό πρωτοχρονιάτικο δώρο: επωφεληθείτε από την έκπτωση και κλείστε έγκαιρα ραντεβού στο κέντρο ομορφιάς μας στη Λευκωσία, όσο υπάρχουν ακόμη διαθέσιμες ώρες.',
+      gift: 'Το πρωτοχρονιάτικο <em>δώρο σας</em>', sum1: 'Το 2026 φτάνει στο τέλος του', sum2: 'Γι’ αυτό σας χαρίζουμε έκπτωση',
+      till: 'Για κρατήσεις έως 31.12.2026',
+      how: 'Δείξτε αυτό το γράμμα στη ρεσεψιόν κατά την πληρωμή. Η έκπτωση ισχύει για όλες τις υπηρεσίες και τα προϊόντα και δεν συνδυάζεται με άλλες εκπτώσεις, πακέτα ή δωροκάρτες.',
+      visit: 'Σας περιμένουμε <em>στη Λευκωσία</em>', book: 'Κλείστε ραντεβού', maps: 'Άνοιγμα στο Google Maps',
+      doc: 'Ένα γράμμα από το Beverly Hills Beauty'
+    }
+  };
+  let lang = 'ru';
+  try { lang = localStorage.getItem('bhb-lang') || ''; } catch (e) { lang = ''; }
+  if (!T[lang]) { const n = (navigator.language || 'ru').slice(0, 2); lang = T[n] ? n : (n === 'ru' || n === 'uk' ? 'ru' : 'en'); }
+  const langBtns = document.querySelectorAll('.langs button');
+  const setLang = l => {
+    lang = l;
+    const D = T[l];
+    document.documentElement.lang = l;
+    document.title = D.doc;
+    document.querySelectorAll('[data-t]').forEach(el => { const v = D[el.dataset.t]; if (v != null) el.innerHTML = v; });
+    env.setAttribute('aria-label', D.open);
+    langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    try { localStorage.setItem('bhb-lang', l); } catch (e) {}
+    tick();
+  };
+  langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+
+  const cd = document.getElementById('cd');
+  const target = Date.parse('2027-01-01T00:00:00+02:00');
+  const tick = () => {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60); s -= m * 60;
+    const U = T[lang].units;
+    cd.innerHTML = [d, h, m, s].map((v, i) => '<div><b>' + String(v).padStart(2, '0') + '</b><span>' + U[i] + '</span></div>').join('');
+  };
+  setLang(lang);
+  setInterval(tick, 1000);
+
+}
+</script>
+</body>
+</html>
